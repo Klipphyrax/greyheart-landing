@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="FormCraft – Bygg snygga formulär på minuter utan kod. Samla svar, hantera kontakter och förstå din data. Från 49 kr/mån.">
+<title>FormCraft – Enkla formulär som konverterar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --ink:#1a1a18;
+    --ink-2:#4a4a46;
+    --ink-3:#8a8a84;
+    --line:#e8e6e0;
+    --line-2:#f2f0ea;
+    --bg:#faf9f6;
+    --white:#ffffff;
+    --blue:#2563eb;
+    --blue-light:#eff4ff;
+    --blue-mid:#dbeafe;
+    --green:#16a34a;
+    --green-light:#f0fdf4;
+    --amber:#d97706;
+    --amber-light:#fffbeb;
+  }
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:100;background:rgba(250,249,246,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 5%}
+  .nav-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+  .logo-mark{width:28px;height:28px;background:var(--blue);border-radius:7px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .logo-mark svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2}
+  .logo-text{font-family:'Instrument Serif',serif;font-size:19px;color:var(--ink);letter-spacing:-0.3px}
+  .logo-by{font-size:11px;color:var(--ink-3);margin-left:2px;font-weight:400}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{font-size:13px;color:var(--ink-2);text-decoration:none;font-weight:400;transition:color 0.15s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-right{display:flex;gap:10px;align-items:center}
+  .btn-link{font-size:13px;color:var(--ink-2);text-decoration:none;padding:7px 14px;font-weight:400;transition:color 0.15s}
+  .btn-link:hover{color:var(--ink)}
+  .btn-primary{background:var(--blue);color:#fff;font-size:13px;padding:8px 18px;border-radius:7px;text-decoration:none;font-weight:500;transition:opacity 0.15s;white-space:nowrap}
+  .btn-primary:hover{opacity:0.88}
+
+  /* MOBILE NAV */
+  .nav-hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px}
+  .nav-hamburger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:all 0.2s}
+  .mobile-menu{display:none;position:fixed;top:60px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--line);padding:16px 5%;z-index:99;flex-direction:column;gap:4px}
+  .mobile-menu a{display:block;padding:10px 0;font-size:15px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  .mobile-menu .mobile-cta{margin-top:12px;background:var(--blue);color:#fff;padding:12px;border-radius:8px;text-align:center;font-weight:500;border:none}
+  .mobile-menu.open{display:flex}
+
+  /* HERO */
+  .hero{padding:80px 5% 72px;text-align:center;position:relative}
+  .hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--blue-light);border:1px solid var(--blue-mid);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--blue);font-weight:500;margin-bottom:28px}
+  .hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+  .hero h1{font-family:'Instrument Serif',serif;font-size:clamp(38px,5vw,64px);font-weight:400;line-height:1.1;color:var(--ink);margin-bottom:20px;letter-spacing:-1px}
+  .hero h1 em{font-style:italic;color:var(--blue)}
+  .hero-sub{font-size:18px;color:var(--ink-2);max-width:520px;margin:0 auto 36px;font-weight:300;line-height:1.7}
+  .hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero-btn-main{background:var(--blue);color:#fff;font-size:15px;padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:500;transition:opacity 0.15s}
+  .hero-btn-main:hover{opacity:0.88}
+  .hero-btn-ghost{background:var(--white);color:var(--ink);font-size:15px;padding:13px 28px;border-radius:8px;text-decoration:none;font-weight:400;border:1px solid var(--line);transition:border-color 0.15s}
+  .hero-btn-ghost:hover{border-color:#c0bdb6}
+  .hero-trust{margin-top:20px;font-size:12px;color:var(--ink-3)}
+
+  /* MOCKUP */
+  .mockup-wrap{max-width:860px;margin:56px auto 0;padding:0 5%}
+  .mockup-outer{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 40px rgba(0,0,0,0.07)}
+  .mockup-bar{background:#f5f4f0;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .dot-r{background:#fc685b}.dot-y{background:#fdbc30}.dot-g{background:#27c940}
+  .mockup-url{margin:0 auto;background:var(--white);border:1px solid var(--line);border-radius:5px;padding:3px 14px;font-size:11px;color:var(--ink-3);font-family:monospace}
+  .mockup-body{display:grid;grid-template-columns:200px 1fr;min-height:320px}
+  .mockup-sidebar{background:#f8f7f4;border-right:1px solid var(--line);padding:16px 12px}
+  .mockup-sidebar-title{font-size:10px;color:var(--ink-3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+  .field-chip{background:var(--white);border:1px solid var(--line);border-radius:6px;padding:7px 10px;font-size:11px;color:var(--ink-2);margin-bottom:6px;display:flex;align-items:center;gap:6px;cursor:default}
+  .mockup-canvas{padding:24px;display:flex;flex-direction:column;gap:14px}
+  .canvas-title{font-family:'Instrument Serif',serif;font-size:18px;color:var(--ink)}
+  .canvas-field{border:1.5px dashed #d0cdc6;border-radius:8px;padding:12px 14px}
+  .canvas-field-label{font-size:10px;color:var(--ink-3);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.5px}
+  .canvas-field-input{font-size:13px;color:var(--ink-2)}
+  .canvas-field-active{border-color:var(--blue);background:var(--blue-light)}
+  .canvas-field-active .canvas-field-label{color:var(--blue)}
+  .canvas-btn{background:var(--blue);color:#fff;border:none;border-radius:6px;padding:10px 20px;font-size:13px;font-weight:500;cursor:default;width:fit-content}
+
+  /* LOGOS */
+  .logos{padding:28px 5%;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--white)}
+  .logos-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+  .logos p{font-size:12px;color:var(--ink-3);font-weight:500;letter-spacing:0.5px;text-transform:uppercase}
+  .fake-logo{font-size:14px;color:#c0bdb6;font-weight:600;letter-spacing:-0.3px}
+
+  /* FEATURES */
+  #features{padding:88px 5%}
+  .features-inner{max-width:1080px;margin:0 auto}
+  .section-eyebrow{font-size:12px;font-weight:600;color:var(--blue);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px}
+  .section-title{font-family:'Instrument Serif',serif;font-size:clamp(28px,3.5vw,44px);font-weight:400;color:var(--ink);line-height:1.15;letter-spacing:-0.5px;margin-bottom:14px}
+  .section-sub{font-size:16px;color:var(--ink-2);max-width:480px;font-weight:300;line-height:1.7}
+  .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);margin-top:48px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .feat{background:var(--white);padding:28px 28px 32px}
+  .feat-icon{width:38px;height:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
+  .feat-icon svg{width:20px;height:20px;stroke-width:1.8;fill:none}
+  .feat h3{font-size:15px;font-weight:600;color:var(--ink);margin-bottom:8px}
+  .feat p{font-size:13px;color:var(--ink-2);line-height:1.65}
+  .feat-tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-top:12px}
+
+  /* HOW */
+  #how{padding:88px 5%;background:var(--white)}
+  .how-inner{max-width:1080px;margin:0 auto}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px}
+  .step{display:flex;flex-direction:column;align-items:flex-start}
+  .step-num{font-family:'Instrument Serif',serif;font-size:48px;color:var(--line);line-height:1;margin-bottom:12px}
+  .step h3{font-size:15px;font-weight:600;margin-bottom:8px}
+  .step p{font-size:13px;color:var(--ink-2);line-height:1.65}
+
+  /* PRICING */
+  #pricing{padding:88px 5%}
+  .pricing-inner{max-width:1080px;margin:0 auto}
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+  .price-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:28px;position:relative;display:flex;flex-direction:column}
+  .price-card.popular{background:var(--blue);border-color:var(--blue)}
+  .popular-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#fff;color:var(--blue);font-size:11px;font-weight:600;padding:4px 14px;border-radius:20px;border:1px solid var(--blue-mid);white-space:nowrap}
+  .price-name{font-size:12px;font-weight:600;letter-spacing:1px;color:var(--ink-3);margin-bottom:8px;text-transform:uppercase}
+  .price-card.popular .price-name{color:rgba(255,255,255,0.6)}
+  .price-amount{font-family:'Instrument Serif',serif;font-size:42px;font-weight:400;line-height:1;color:var(--ink);margin-bottom:4px}
+  .price-card.popular .price-amount{color:#fff}
+  .price-period{font-size:13px;color:var(--ink-3);margin-bottom:20px}
+  .price-card.popular .price-period{color:rgba(255,255,255,0.55)}
+  .price-divider{height:1px;background:var(--line);margin-bottom:20px}
+  .price-card.popular .price-divider{background:rgba(255,255,255,0.18)}
+  .price-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;flex:1}
+  .price-list li{font-size:13px;display:flex;align-items:flex-start;gap:8px;color:var(--ink-2)}
+  .price-card.popular .price-list li{color:rgba(255,255,255,0.85)}
+  .check{color:var(--green);flex-shrink:0;margin-top:1px;font-size:14px}
+  .cross{color:#c0bdb6;flex-shrink:0;margin-top:1px;font-size:14px}
+  .price-card.popular .cross{color:rgba(255,255,255,0.25)}
+  .price-btn{display:block;text-align:center;padding:11px;border-radius:8px;font-size:13px;font-weight:600;text-decoration:none;transition:opacity 0.15s;margin-top:auto}
+  .price-btn:hover{opacity:0.85}
+  .price-btn-outline{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+  .price-btn-white{background:#fff;color:var(--blue)}
+  .price-note{font-size:12px;color:var(--ink-3);text-align:center;margin-top:20px}
+
+  /* CTA */
+  .cta-section{padding:88px 5%;background:var(--ink)}
+  .cta-inner{max-width:640px;margin:0 auto;text-align:center}
+  .cta-inner h2{font-family:'Instrument Serif',serif;font-size:clamp(30px,4vw,52px);color:#fff;font-weight:400;margin-bottom:16px;letter-spacing:-0.5px}
+  .cta-inner p{font-size:16px;color:rgba(255,255,255,0.5);margin-bottom:36px;font-weight:300;line-height:1.7}
+  .cta-btn{background:#fff;color:var(--ink);font-size:15px;padding:13px 32px;border-radius:8px;text-decoration:none;font-weight:600;display:inline-block;transition:opacity 0.15s}
+  .cta-btn:hover{opacity:0.9}
+  .cta-note{margin-top:14px;font-size:12px;color:rgba(255,255,255,0.3)}
+
+  /* FOOTER */
+  footer{background:var(--ink);border-top:1px solid rgba(255,255,255,0.07);padding:36px 5%}
+  .footer-inner{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .footer-logo{font-family:'Instrument Serif',serif;font-size:18px;color:#fff;text-decoration:none}
+  .footer-links{display:flex;gap:24px;flex-wrap:wrap}
+  .footer-links a{font-size:13px;color:rgba(255,255,255,0.4);text-decoration:none;transition:color 0.15s}
+  .footer-links a:hover{color:rgba(255,255,255,0.7)}
+  .footer-right{font-size:12px;color:rgba(255,255,255,0.3)}
+
+  /* RESPONSIVE */
+  @media(max-width:768px){
+    .nav-links,.nav-right{display:none}
+    .nav-hamburger{display:flex}
+    .hero{padding:56px 5% 48px}
+    .hero h1{font-size:36px}
+    .hero-sub{font-size:16px}
+    .mockup-body{grid-template-columns:1fr}
+    .mockup-sidebar{display:none}
+    .features-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr;gap:28px}
+    .pricing-grid{grid-template-columns:1fr}
+    .logos-inner{gap:24px}
+    .footer-inner{flex-direction:column;align-items:flex-start;gap:20px}
+  }
+  @media(max-width:960px) and (min-width:769px){
+    .features-grid{grid-template-columns:repeat(2,1fr)}
+    .pricing-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+      </div>
+      <span class="logo-text">FormCraft</span>
+      <span class="logo-by">by Greyheart</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Funktioner</a></li>
+      <li><a href="#how">Hur det fungerar</a></li>
+      <li><a href="#pricing">Priser</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://forms.greyheart.se/" class="btn-link">Logga in</a>
+      <a href="https://forms.greyheart.se/" class="btn-primary">Kom igång gratis →</a>
+    </div>
+    <div class="nav-hamburger" onclick="toggleMenu()" aria-label="Meny">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="toggleMenu()">Funktioner</a>
+  <a href="#how" onclick="toggleMenu()">Hur det fungerar</a>
+  <a href="#pricing" onclick="toggleMenu()">Priser</a>
+  <a href="https://forms.greyheart.se/" onclick="toggleMenu()">Logga in</a>
+  <a href="https://forms.greyheart.se/" class="mobile-cta">Kom igång gratis →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="hero-badge-dot"></span>
+    Nytt: Logikblock i Pro-planen
+  </div>
+  <h1>Formulär som faktiskt<br><em>konverterar</em></h1>
+  <p class="hero-sub">Bygg snygga formulär på minuter – utan kod. Samla svar, hantera kontakter och förstå din data.</p>
+  <div class="hero-btns">
+    <a href="https://forms.greyheart.se/" class="hero-btn-main">Prova gratis – inga kreditkort</a>
+    <a href="#features" class="hero-btn-ghost">Se hur det fungerar</a>
+  </div>
+  <p class="hero-trust">Gratis plan tillgänglig &middot; Från 49 kr/mån</p>
+</section>
+
+<!-- BROWSER MOCKUP -->
+<div class="mockup-wrap">
+  <div class="mockup-outer">
+    <div class="mockup-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <div class="mockup-url">forms.greyheart.se/editor</div>
+    </div>
+    <div class="mockup-body">
+      <div class="mockup-sidebar">
+        <div class="mockup-sidebar-title">Fälttyper</div>
+        <div class="field-chip">📝 Kort svar</div>
+        <div class="field-chip">✉️ E-post</div>
+        <div class="field-chip">⚪ Flerval</div>
+        <div class="field-chip">📅 Datum</div>
+        <div class="field-chip">⭐ Betyg</div>
+        <div class="field-chip">🔢 Nummer</div>
+      </div>
+      <div class="mockup-canvas">
+        <div class="canvas-title">Kontaktformulär</div>
+        <div class="canvas-field">
+          <div class="canvas-field-label">Namn</div>
+          <div class="canvas-field-input">Ex: Anna Lindqvist</div>
+        </div>
+        <div class="canvas-field canvas-field-active">
+          <div class="canvas-field-label">E-postadress &mdash; aktivt fält</div>
+          <div class="canvas-field-input">Ex: anna@företag.se</div>
+        </div>
+        <div class="canvas-field">
+          <div class="canvas-field-label">Meddelande</div>
+          <div class="canvas-field-input">Berätta mer...</div>
+        </div>
+        <button class="canvas-btn">Skicka →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SOCIAL PROOF -->
+<div class="logos">
+  <div class="logos-inner">
+    <p>Används av</p>
+    <span class="fake-logo">Nordblom &amp; co</span>
+    <span class="fake-logo">Lundqvist AB</span>
+    <span class="fake-logo">Vistral</span>
+    <span class="fake-logo">Åkermark Group</span>
+    <span class="fake-logo">Solvik Digital</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-inner">
+    <p class="section-eyebrow">Funktioner</p>
+    <h2 class="section-title">Allt du behöver.<br>Ingenting du inte gör.</h2>
+    <p class="section-sub">FormCraft är byggt för att vara enkelt att använda men kraftfullt nog för att hantera riktiga affärsbehov.</p>
+    <div class="features-grid">
+      <div class="feat">
+        <div class="feat-icon" style="background:#eff4ff">
+          <svg viewBox="0 0 24 24" stroke="#2563eb" fill="none"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9h6M9 13h4"/></svg>
+        </div>
+        <h3>Drag-och-släpp-byggare</h3>
+        <p>Bygg professionella formulär på minuter. Välj bland 9 fälttyper och arrangera dem precis som du vill – helt utan kod.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon" style="background:#f0fdf4">
+          <svg viewBox="0 0 24 24" stroke="#16a34a" fill="none"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>Inbyggt CRM</h3>
+        <p>Varje svar blir en kontakt. Spåra status, lägg till anteckningar och håll koll på hela dialogen – utan externa verktyg.</p>
+        <span class="feat-tag" style="background:#f0fdf4;color:#16a34a">Starter &amp; Pro</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon" style="background:#fffbeb">
+          <svg viewBox="0 0 24 24" stroke="#d97706" fill="none"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        </div>
+        <h3>Statistik &amp; Diagram</h3>
+        <p>Förstå dina svar med automatiska visualiseringar. Se trender, konverteringsgrad och vanligaste svarsalternativ.</p>
+        <span class="feat-tag" style="background:#fffbeb;color:#d97706">Pro</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon" style="background:#fdf4ff">
+          <svg viewBox="0 0 24 24" stroke="#9333ea" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
+        </div>
+        <h3>Exportera CSV</h3>
+        <p>Ta ut alla svar och kontakter till Excel eller Google Sheets med ett klick. Din data tillhör alltid dig.</p>
+      </div>
+      <div class="feat">
+        <div class="feat-icon" style="background:#fff1f2">
+          <svg viewBox="0 0 24 24" stroke="#e11d48" fill="none"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+        </div>
+        <h3>Logikblock</h3>
+        <p>Visa eller dölj fält baserat på tidigare svar. Bygg smarta, anpassade formulärflöden utan en enda kodrad.</p>
+        <span class="feat-tag" style="background:#fff1f2;color:#e11d48">Pro</span>
+      </div>
+      <div class="feat">
+        <div class="feat-icon" style="background:#f0fdf4">
+          <svg viewBox="0 0 24 24" stroke="#16a34a" fill="none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </div>
+        <h3>Delbar länk</h3>
+        <p>Varje formulär får en unik länk. Dela i e-post, sociala medier eller på din hemsida – ingen installation krävs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-inner">
+    <p class="section-eyebrow">Hur det fungerar</p>
+    <h2 class="section-title">Tre steg till ditt<br>första formulär</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Skapa ett formulär</h3>
+        <p>Klicka på "Nytt formulär", välj ett namn och dra in de fält du vill ha. Klart på under 2 minuter.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Dela din länk</h3>
+        <p>Kopiera formulärlänken och dela den i e-post, sociala medier eller bädda in den på din hemsida.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Hantera svaren</h3>
+        <p>Se inkommande svar i realtid, hantera kontakter i CRM:et och exportera data när du behöver det.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="pricing-inner">
+    <p class="section-eyebrow">Priser</p>
+    <h2 class="section-title">Enkla, transparenta priser</h2>
+    <p class="section-sub">Börja gratis. Uppgradera när du växer. Avsluta när du vill.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Gratis</div>
+        <div class="price-amount">0 kr</div>
+        <div class="price-period">för alltid</div>
+        <div class="price-divider"></div>
+        <ul class="price-list">
+          <li><span class="check">✓</span> 2 formulär</li>
+          <li><span class="check">✓</span> 50 svar per månad</li>
+          <li><span class="check">✓</span> Publika formulärlänkar</li>
+          <li><span class="cross">✗</span> FormCraft-branding syns</li>
+          <li><span class="cross">✗</span> CRM</li>
+          <li><span class="cross">✗</span> Statistik &amp; diagram</li>
+          <li><span class="cross">✗</span> Logikblock</li>
+        </ul>
+        <a href="https://forms.greyheart.se/" class="price-btn price-btn-outline">Kom igång gratis</a>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">⭐ Populärast</div>
+        <div class="price-name">Starter</div>
+        <div class="price-amount">49 kr</div>
+        <div class="price-period">per månad</div>
+        <div class="price-divider"></div>
+        <ul class="price-list">
+          <li><span class="check">✓</span> 10 formulär</li>
+          <li><span class="check">✓</span> 500 svar per månad</li>
+          <li><span class="check">✓</span> Ingen FormCraft-branding</li>
+          <li><span class="check">✓</span> Inbyggt CRM</li>
+          <li><span class="cross">✗</span> Statistik &amp; diagram</li>
+          <li><span class="cross">✗</span> Logikblock</li>
+          <li><span class="cross">✗</span> Prioriterad support</li>
+        </ul>
+        <a href="https://forms.greyheart.se/" class="price-btn price-btn-white">Uppgradera till Starter</a>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Pro</div>
+        <div class="price-amount">149 kr</div>
+        <div class="price-period">per månad</div>
+        <div class="price-divider"></div>
+        <ul class="price-list">
+          <li><span class="check">✓</span> Obegränsade formulär</li>
+          <li><span class="check">✓</span> Obegränsade svar</li>
+          <li><span class="check">✓</span> Ingen FormCraft-branding</li>
+          <li><span class="check">✓</span> Inbyggt CRM</li>
+          <li><span class="check">✓</span> Statistik &amp; diagram</li>
+          <li><span class="check">✓</span> Logikblock</li>
+          <li><span class="check">✓</span> Prioriterad support</li>
+        </ul>
+        <a href="https://forms.greyheart.se/" class="price-btn price-btn-outline">Uppgradera till Pro</a>
+      </div>
+    </div>
+    <p class="price-note">Alla priser inkl. moms &middot; Avsluta när som helst &middot; Betalning via kort</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2>Redo att börja samla svar?</h2>
+    <p>Skapa ditt första formulär på under 2 minuter. Helt gratis – inget kreditkort krävs.</p>
+    <a href="https://forms.greyheart.se/" class="cta-btn">Kom igång nu →</a>
+    <p class="cta-note">Gratis plan &middot; Ingen bindningstid &middot; forms.greyheart.se</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="footer-logo">FormCraft</a>
+    <div class="footer-links">
+      <a href="#features">Funktioner</a>
+      <a href="#how">Hur det fungerar</a>
+      <a href="#pricing">Priser</a>
+      <a href="https://forms.greyheart.se/">Logga in</a>
+      <a href="mailto:hej@greyheart.se">Kontakt</a>
+    </div>
+    <div class="footer-right">&copy; 2026 Greyheart Solutions &middot; greyheart.se</div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
